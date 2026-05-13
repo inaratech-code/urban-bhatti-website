@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-brand-orange: #EB772E;
+  --color-brand-dark: #210000;
+  
+  --font-bebas: "Bebas Neue", sans-serif;
+  --font-anton: "Anton", sans-serif;
+  --font-satoshi: "Satoshi", sans-serif;
+}
+
+:root {
+  --background: #210000;
+  --foreground: #ffffff;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-satoshi);
+  overflow-x: hidden;
+  cursor: none;
+}
+
+/* Custom Selection */
+::selection {
+  background: #EB772E;
+  color: white;
+}
+
+/* Grain / Noise Overlay */
+.noise-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 9999;
+  opacity: 0.05;
+  background-image: url("/noise.svg");
+}
+
+/* Glassmorphism */
+.glass-card {
+  position: relative;
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.05);
+  border-radius: 20px;
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: #210000;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #EB772E;
+  border-radius: 10px;
+}
+
+/* Hide scrollbar for horizontal gallery */
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Typography Reveals */
+.reveal-text {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+}
+
+.char {
+  display: inline-block;
+  transform: translateY(100%);
+}
+
+/* Hero: subtle concentric / “topo scan” lines over imagery */
+.hero-topo-overlay {
+  pointer-events: none;
+  opacity: 0.22;
+  mix-blend-mode: overlay;
+  background-image: repeating-radial-gradient(
+    circle at 50% 45%,
+    transparent 0,
+    transparent 14px,
+    rgba(255, 255, 255, 0.06) 14px,
+    rgba(255, 255, 255, 0.06) 15px
+  );
+}
+
+@media (min-width: 768px) {
+  .hero-topo-overlay {
+    background-image: repeating-radial-gradient(
+      circle at 50% 42%,
+      transparent 0,
+      transparent 18px,
+      rgba(255, 255, 255, 0.055) 18px,
+      rgba(255, 255, 255, 0.055) 19px
+    );
+  }
+}
+
+/* Social / hashtag marquee */
+@keyframes social-marquee {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+.social-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: social-marquee 38s linear infinite;
+}
+
+.social-marquee-track:hover {
+  animation-play-state: paused;
+}
